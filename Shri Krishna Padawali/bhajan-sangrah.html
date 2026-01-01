@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhajan Sangrah</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amita&family=Arya&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/d74f12bccc.js"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-image: #fff;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+      p::selection,
+      h2::selection,
+      label::selection,
+      .default-message::selection {
+        background-color: #fae2b5;
+        color: #333;
+      }
+      header {
+        background-color: #2c3e50;
+        color: #ecf0f1;
+        padding: 20px;
+        text-align: center;
+      }
+
+      #banshi_topnav_image {
+        margin: 0px;
+        margin-top: -30px;
+        width: 275px;
+        height: 150px;
+      }
+
+      #topnav_tag {
+        margin-left: 65px;
+        margin-top: -120px;
+        font-family: "Amita", cursive;
+        font-size: 24px;
+        color: #ffffff;
+      }
+      #topnav_moto {
+        position: relative;
+        top: 20px;
+        font-size: 14px;
+        font-style: italic;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        background-color: #34495e;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 500;
+      }
+      nav a {
+        color: #ecf0f1;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 0 10px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+      nav a:hover {
+        background-color: #2c3e50;
+      }
+      #active {
+        background-color: #2c3e50;
+      }
+      main {
+        margin-top: 5%;
+        margin-bottom: 10%;
+      }
+
+      #bhajanSelector {
+        margin: 0px 20% 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+      }
+
+      #bhajanSelector label {
+        font-size: 18px;
+      }
+
+      .bhajan-container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-image: url("https://media.istockphoto.com/id/1346789574/vector/abstract-neutral-background-white-geometric-mosaic-smooth-triangular-wallpaper-minimal.jpg?s=612x612&w=0&k=20&c=kdgQJIUDRT9VzBbfrva_FoKd5XdGRds1_bYVznegQLI=");
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .bhajan {
+        display: none;
+        padding: 20px 40px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .bhajan:hover {
+        transform: scale(1.02);
+      }
+
+      .bhajan:last-child {
+        margin-bottom: 0;
+      }
+
+      .bhajan h2 {
+        color: #e74c3c;
+        margin-bottom: 40px;
+      }
+
+      .bhajan p {
+        color: #555;
+        line-height: 0.7;
+      }
+
+      .default-message {
+        text-align: center;
+        color: #555;
+      }
+
+      select {
+        width: 60%;
+        padding: 10px;
+        font-size: 1em;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+
+      select:focus {
+        border-color: #6c63ff;
+        outline: none;
+        box-shadow: 0 0 8px 1px #6c63ff;
+      }
+
+      footer {
+        background-image: url("https://cdn.shopify.com/s/files/1/0565/7431/2643/files/background.jpg?v=1641291483");
+        color: #000;
+        padding: 20px 0;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .footer-section {
+        flex: 1;
+        margin: 20px;
+        margin-right: 30px;
+      }
+
+      h2 {
+        color: #3d9970;
+      }
+
+      .newsletter {
+        max-width: 300px;
+      }
+
+      .subscribe-form {
+        display: flex;
+        margin-top: 20px;
+      }
+
+      .subscribe-input {
+        flex: 1;
+        padding: 10px;
+        border: 0;
+        font-family: "Arial", sans-serif;
+      }
+      .subscribe-input:focus {
+        outline: 0;
+      }
+
+      .subscribe-button {
+        background-color: #3d9970;
+        color: white;
+        padding: 11px 20px;
+        border: none;
+        cursor: pointer;
+        font-family: "Arial", sans-serif;
+      }
+
+      .subscribe-button:hover {
+        background-color: #2ecc71;
+      }
+
+      .social-icons {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .social-icons li {
+        margin: 0 10px;
+      }
+
+      .social-icons a {
+        text-decoration: none;
+        color: #333;
+        font-size: 28px;
+        transition: color 0.3s ease-in-out;
+      }
+
+      .social-icons a:hover {
+        color: #e67e22;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        header {
+          padding-right: 30px;
+        }
+        #banshi_topnav_image {
+          margin-top: -10px;
+          width: 200px;
+          height: 100px;
+        }
+
+        #topnav_tag {
+          margin-left: 50px;
+          margin-top: -85px;
+          font-size: 18px;
+        }
+        #topnav_moto {
+          left: 10px;
+          font-size: 10px;
+        }
+        nav {
+          flex-direction: column;
+          align-items: center;
+          position: unset;
+        }
+        h1 {
+          font-size: 22px;
+        }
+
+        nav a {
+          margin: 2px 0;
+        }
+
+        main {
+          margin-top: 20%;
+          margin-bottom: 30%;
+        }
+
+        #bhajanSelector {
+          margin: 0;
+        }
+
+        #bhajanSelector label {
+          font-size: 16px;
+        }
+
+        select {
+          width: 55%;
+          font-size: 14px;
+        }
+
+        .bhajan-container {
+          max-width: 300px;
+          margin: 50px auto;
+          padding: 10px;
+        }
+
+        .default-message {
+          font-size: 14px;
+        }
+
+        .bhajan {
+          padding: 2px 20px;
+        }
+
+        .bhajan h2 {
+          font-size: 18px;
+        }
+
+        .bhajan p {
+          font-size: 14px;
+        }
+
+        footer {
+          padding: 10px 0;
+        }
+
+        .footer-section {
+          margin-bottom: 0;
+          flex: 1;
+        }
+        .footer-section p {
+          font-size: 14px;
+        }
+
+        .footer-section h2 {
+          font-size: 18px;
+        }
+
+        .newsletter {
+          max-width: 280px;
+          margin-left: 25px;
+        }
+
+        .subscribe-input {
+          width: 90px;
+          padding: 8px;
+        }
+
+        .subscribe-button {
+          font-size: 14px;
+          padding: 8px 12px;
+        }
+
+        .social-icons {
+          margin-top: 5px;
+        }
+
+        .social-icons a {
+          font-size: 22px;
+        }
+
+        .copyright {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <img
+        src="./images/banshi-header-removebg-preview.png"
+        id="banshi_topnav_image"
+      />
+      <p id="topnav_tag">श्री कृष्ण पदावली</p>
+      <p id="topnav_moto">राधे राधे</p>
+    </header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="bhakti-pad.html">Bhakti Pad</a>
+      <a href="bhajan-sangrah.html" id="active">Bhajan Sangrah</a>
+      <a href="prem-sarita.html">Prem Sarita</a>
+      <a href="daily-activities.html">Daily Activities</a>
+    </nav>
+    <main>
+      <div id="bhajanSelector">
+        <label for="bhajanDropdown">Select Bhajan:</label>
+        <select id="bhajanDropdown" onchange="showBhajan()">
+          <option value="default">Select a Bhajan</option>
+          <option value="bhajan1">मैं देख रही कब से बाट</option>
+          <option value="bhajan2">भजो राधे गोविंद! गोविंद राधे!</option>
+          <option value="bhajan3">पावन गोविंद तेरो नाम</option>
+          <option value="bhajan4">हरि जी गिरधर राधे गोविंद</option>
+          <option value="bhajan5">मेरे गोविंद गिरधर माधव मेरे</option>
+          <option value="bhajan6">
+            प्राणों से सुंदर हरि राम रे! हरि राम रे!
+          </option>
+          <option value="bhajan7">मेरी हर सांस पे तेरा नाम ठहरे</option>
+          <option value="bhajan8">शरद पूनम की रात</option>
+          <!-- Add more options as needed -->
+        </select>
+      </div>
+
+      <div class="bhajan-container">
+        <div class="bhajan" id="bhajan1">
+          <h2>मैं देख रही कब से बाट</h2>
+          <p>मैं देख रही कब से बाट</p>
+          <p>कहो क्या बात हुई</p>
+          <p>हो मेरा अब तक ना थाम हाथ</p>
+          <p>कहो क्या बात हुई</p>
+          <p>मैं देख रही कब से बाट</p>
+          <p>कहो क्या बात हुई।</p>
+          <br />
+          <p>पल पल बीते दिल घबरावे</p>
+          <p>हरि को मेरी सुध नहीं आवे</p>
+          <p>कहीं ना प्राण निकल तन जावे</p>
+          <p>हो मेरे आए न प्राणनाथ</p>
+          <p>कहो क्या बात हुई</p>
+          <p>मैं देख रही कब से बाट</p>
+          <p>कहो क्या बात हुई।</p>
+          <br />
+          <p>कब यह नैना पावें चैना</p>
+          <p>हरि दरस बिन पीड़ मिटें ना</p>
+          <p>बीत गए कई दिन कई रैना</p>
+          <p>लेकिन पिया नहीं मेरे साथ</p>
+          <p>कहो क्या बात हुई</p>
+          <p>मैं देख रही कब से बाट</p>
+          <p>कहो क्या बात हुई।</p>
+          <br />
+          <p>जिया न लागे बिन तुम्हारे</p>
+          <p>आए कैसे दिन हमारे</p>
+          <p>हम अभागे वियोग के मारे</p>
+          <p>हो कैसा यह लगा आघात कहो क्या बात हुई</p>
+          <p>मैं देख रही कब से बाट</p>
+          <p>कहो क्या बात हुई।</p>
+        </div>
+
+        <div class="bhajan" id="bhajan2">
+          <h2>भजो राधे गोविंद! गोविंद राधे!</h2>
+          <p>भजो राधे गोविंद! गोविंद राधे!</p>
+          <br />
+          <p>भजन केशव माधव बनवारी</p>
+          <p>भजो श्याम मोहन गिरिवर धारी</p>
+          <p>भजो राधे गोविंद! गोविंद राधे!</p>
+          <br />
+          <p>भजो राधा हृदय स्वामिनी</p>
+          <p>भजो लाडली श्यामा ब्रजरानी</p>
+          <p>भजो राधे गोविंद! गोविंद राधे!</p>
+          <br />
+          <p>भजो मुरलीधर मुकुंद गोपाला</p>
+          <p>भजो हरे कृष्ण दीन दयाला</p>
+          <p>भजो राधे गोविंद! गोविंद राधे!</p>
+          <br />
+          <p>भजो राधा राधा गोविंद प्यारी</p>
+          <p>भजो किशोरी ब्रजराज बिहारी</p>
+          <p>भजो राधे गोविंद! गोविंद राधे!</p>
+          <br />
+          <p>भजो राधावल्लभ जगत के स्वामी</p>
+          <p>भजो राधारमण हरि अंतर्यामी</p>
+          <p>भजो राधे गोविंद! गोविंद राधे!</p>
+        </div>
+
+        <div class="bhajan" id="bhajan3">
+          <h2>पावन गोविंद तेरो नाम</h2>
+          <p>पावन गोविंद तेरो नाम</p>
+          <p>उतारे भव से पार यही</p>
+          <p>संभाले बिगड़े काम</p>
+          <p>पावन गोविंद तेरो नाम</p>
+          <br />
+          <p>जब पड़ी विपदा भक्तों पे सबने</p>
+          <p>मुख पर यही नाम धारा</p>
+          <p>दीनों को दिया सहारा</p>
+          <p>यह बना रखवारा</p>
+          <p>निर्बल का बल है यही</p>
+          <p>निर्धन का कोटि दाम</p>
+          <p>पावन गोविंद तेरो नाम</p>
+          <br />
+          <p>बस कर मुख से सांसों तक यह</p>
+          <p>मन का मैल छुटाए</p>
+          <p>जो भी आता शरण में तेरी</p>
+          <p>उसको राह दिखाए</p>
+          <p>वृंदावन का श्याम यही</p>
+          <p>अयोध्या का श्री राम</p>
+          <p>पावन गोविंद तेरो नाम</p>
+        </div>
+
+        <div class="bhajan" id="bhajan4">
+          <h2>हरि जी गिरधर राधे गोविंद</h2>
+          <p>हरि जी गिरधर राधे गोविंद</p>
+          <p>गिरधर राधे गोविंद प्यारे</p>
+          <p>हरि जी गिरधर राधे गोविंद</p>
+          <br />
+          <p>ऐ मन! शरण में आजा, गोविंद गोपाल की,</p>
+          <p>जिस भ्रम में तु है खोया, सब चाल है माया की,</p>
+          <p>गोविंद ही तेरे अपने, गोविंद ही तेरे सखा हैं,</p>
+          <p>गोविंद ही जानें सब कुछ, क्या मन क्या काया की,</p>
+          <p>पाया भी तूने क्या था और खोया भी तूने क्या ही,</p>
+          <p>जान सके तो जान ले, लीला कृष्ण पिया की।</p>
+          <p>हरि जी गिरधर राधे गोविंद....</p>
+          <br />
+          <p>हे गोविंद गोपाल पिया जी, तुम ही मेरे सहारे,</p>
+          <p>देखो तो तनिक मुझको, आ गया तेरे द्वारे,</p>
+          <p>जन्मों से थी जो आशा, वो मेरी आस तुम ही हो,</p>
+          <p>तुम ही हो मेरे प्राणेश, तुम ही प्रियतम हमारे,</p>
+          <p>डूबे रहूं मैं तुझमें, ऐसा मुझे बना दो,</p>
+          <p>आऊं ना कभी होश में, चाहे जग कह कह हारे,</p>
+          <p>तुमने बहुतों को भव से तारा, बहुतों के भाग्य संवारे,</p>
+          <p>अब विनती करने मैं आया, सुनो घनश्याम प्यारे।</p>
+          <p>हरि जी गिरधर राधे गोविंद....</p>
+        </div>
+
+        <div class="bhajan" id="bhajan5">
+          <h2>मेरे गोविंद गिरधर माधव मेरे</h2>
+          <p>मेरे गोविंद गिरधर माधव मेरे</p>
+          <p>मैं तुम्हारी रहूं तुम रहो मेरे</p>
+          <p>एक तेरे सिवा कुछ दिखाई न दे</p>
+          <p>तुम ही हो मेरे प्राणों से चेरे</p>
+          <p>मेरे गोविंद गिरधर माधव मेरे</p>
+          <br />
+          <p>हर घड़ी मैं तेरी ही सदा पूजा करूं</p>
+          <p>नाम तेरा रटूं काज न दूजा करूं</p>
+          <p>हो भजन से सवेरा हो भजन से ही शाम</p>
+          <p>कोई चिंता दुविधा न मन को घेरे</p>
+          <p>मेरे गोविंद गिरधर माधव मेरे....</p>
+          <br />
+          <p>मैं जहां भी रहूं तुम मेरे साथ रहो</p>
+          <p>कुछ मेरी भी सुनो कुछ अपनी कहो</p>
+          <p>एक-एक दिन बरस बीते यूं ही</p>
+          <p>सफल हो मेरे जन्मों के फेरे</p>
+          <p>मेरे गोविंद गिरधर माधव मेरे....</p>
+          <br />
+          <p>मैं देखूं जहां भी तुमको ही पाऊं</p>
+          <p>मुझमें तुम ही बसो तुझमें मैं बस जाऊं</p>
+          <p>सदा संग रहेंगे एक दूजे के हम</p>
+          <p>चाहे सुख हो या हो विकट अंधेरे</p>
+          <p>मेरे गोविंद गिरधर माधव मेरे....</p>
+          <br />
+          <p>ऐ मेरे मुरारी मेरे कृष्ण हरि</p>
+          <p>मैं ऐसे ही देखूंगी तुमको पिया</p>
+          <p>तुमने केशव जो मेरा दिया साथ है</p>
+          <p>उसने पावन मुझ मलिन को किया</p>
+          <p>मेरे गोविंद गिरधर माधव मेरे....</p>
+        </div>
+
+        <div class="bhajan" id="bhajan6">
+          <h2>प्राणों से सुंदर हरि राम रे! हरि राम रे!</h2>
+          <p>प्राणों से सुंदर हरि राम रे! हरि राम रे!</p>
+          <p>सूरतिया निहारूं सुबह शाम रे! सुबह शाम रे!</p>
+          <br />
+          <p>आस लगाए तेरे द्वार खड़ी नंदलाला----नंदलाला</p>
+          <p>आए चरण लगा लो मुरलीवाला----मुरलीवाला</p>
+          <p>जिन चरणों से तरे हैं हजारों</p>
+          <p>ऐसे चरणों में मेरा प्रणाम रे ----हरे कृष्णा!</p>
+          <p>प्राणों से सुंदर हरि राम रे! हरि राम रे!</p>
+          <br />
+          <p>विनती सुन लो बेचैन तुम बिन हे मुरारी----मुरारी</p>
+          <p>देखो नहीं मेरे अवगुण हे गिरधारी----गिरधारी</p>
+          <p>पीड़ मिटाए अब दया करो दयानिधि</p>
+          <p>रटूं सदा कृष्ण नाम रे----हरे कृष्णा!</p>
+          <p>प्राणों से सुंदर हरि राम रे! हरि राम रे!</p>
+        </div>
+
+        <div class="bhajan" id="bhajan7">
+          <h2>मेरी हर सांस पे तेरा नाम ठहरे</h2>
+          <p>मेरी हर सांस पे तेरा नाम ठहरे</p>
+          <p>गोविंद मुरलिया वाले मेरे</p>
+          <p>गोविंद मुरली वाले, गोपाल मुरलिया वाले</p>
+          <br />
+          <p>निरख छवि बलिहार मैं जाऊंगी---- हां बलिहार मैं जाऊंगी</p>
+          <p>परम सनेही मन मीत मैं पाऊंगी----हां मन मीत मैं पाऊंगी</p>
+          <p>हो कटेंगे जनम मरण के फेरे</p>
+          <p>गोविंद मुरलिया वाले मेरे</p>
+          <p>मेरी हर सांस पे तेरा नाम ठहरे....</p>
+          <br />
+          <p>व्याकुल हैं हरि प्राण तुम बिन----हां प्राण तुम बिन</p>
+          <p>नैना तरसे बरसे निस दिन---- हां बरसे निस दिन</p>
+          <p>हो यह जीवन किया नाम तेरे</p>
+          <p>गोविंद मुरलिया वाले मेरे</p>
+          <p>मेरी हर सांस पे तेरा नाम ठहरे....</p>
+          <br />
+          <p>जग माया मोहे न सरै री---- हां न सरै री</p>
+          <p>भटक भटक मेरी विपदा बढै़ री----हां विपदा बढै़ री</p>
+          <p>हो झूठे सकल जगत हिंडोरे</p>
+          <p>गोविंद मुरलिया वाले मेरे</p>
+          <p>मेरी हर सांस पे तेरा नाम ठहरे....</p>
+          <br />
+          <p>हे राधा माधव! सुध लो मोरी---- हां सुध लो मोरी</p>
+          <p>यह प्रीत न जाए मुझसे तोरी---- हां मुझसे तोरी</p>
+          <p>हो विनती करूं हाथ जोरे</p>
+          <p>गोविंद मुरलिया वाले मेरे</p>
+          <p>मेरी हर सांस पे तेरा नाम ठहरे....</p>
+        </div>
+
+        <div class="bhajan" id="bhajan8">
+          <h2>शरद पूनम की रात</h2>
+          <p>शरद पूनम की रात,</p>
+          <p>गगन पर चंदा मुस्काए</p>
+          <p>सजे अनुपम श्याम,</p>
+          <p>सांवरियां यमुना तट आए</p>
+          <br />
+          <p>मलयज् सौरभ मण्डित पग पग,</p> 
+          <p>चलत समीर भुलाई</p>
+          <p>जुही मल्लिका रजनीगन्धा की,</p> 
+          <p>कण कण बास समाई</p>
+          <br />
+          <p>पंकज कोश खिले बिन तरणि,</p> 
+          <p>भंवरन भीड़ बढ़ाई</p>
+          <p>कदली स्वर्णलता उर झरनी,</p> 
+          <p>मानो लेत बलाई।</p>
+          <br />
+          <p>बजी मुरलिया तान मधुर,</p> 
+          <p>कसक ह्रदय जाए</p>
+          <p>शरद पूनम की रात,</p>
+          <p>गगन पर चंदा मुस्काए</p>
+          <p>सजे अनुपम श्याम,</p>
+          <p>सांवरियां यमुना तट आए।</p>
+          <br />
+          <p>शिवशंकर छाड़ दियो डमरू,</p> 
+          <p>तजि वीणा को शारदा भाजन लागि</p>
+          <p>ध्वनि पूरी गई पाताल-नभ में,</p> 
+          <p>ऋषि नारद सिर गाजन लागि</p>
+          <p>जड़-जंगम् मोहि लिए सबहि,</p> 
+          <p>यमुना जल रोक के राजन लागि</p>
+          <p>हरे कृष्ण जब हैं ब्रजमंडल में,</p> 
+          <p>ब्रिजराज की बाँसुरी बाजन लागि।</p>
+          <br />
+          <p>बाँसुरी की तानन के कानन में पड़त ही,</p> 
+          <p>जो जस रही सोहि भागी तस रीत में</p>
+          <p>ऐ री तन को संभार भूल्यौं,</p>
+          <p>कुल को खंगार भूल्यौं</p>
+          <p>काल को विचार भूल्यौं,</p>
+          <p>यामिनी भयभीत में</p>
+          <p>वे चली बरबस होके,</p>
+          <p>रुकी ना काहू के रोके</p>
+          <p>विवश पुरंजीवी ने,</p>
+          <p>सारंगी के गीत में</p>
+          <p>ललित विहारिणी वे,</p>
+          <p>पीवन पीयूष पहुँची</p>
+          <p>प्राणन ते प्यारे,</p>
+          <p>पिया प्रियतम की प्रीत में।</p>
+          <br />
+          <p>फल आई युगों की साधना,</p>
+          <p>कालिंदी तट भीर</p>
+          <p>मुरलिया बाजी रे बाजी रे,</p>
+          <p>बाजी यमुना तीर।</p>
+          <br />
+          <p>विकल भयी ब्रज गोरी ललना,</p>
+          <p>निकसी सदन बिसारी</p>
+          <p>धरत कहूँ पग परत कहूँ पग,</p>
+          <p>प्रेम की लीला न्यारी</p>
+          <p>उलट पलट श्रृंगार बनाएं,</p>
+          <p>पगली भयी बेचारी</p>
+          <p>कुए भाँग पड़ी गोकुल में,</p>
+          <p>प्रेम की लीला न्यारी।</p>
+          <br />
+          <p>खिंची जात मुरली बरबस,</p>
+          <p>विकट प्यार की पीर</p>
+          <p>मुरलिया बाजी रे! बाजी रे!</p>
+          <p>बाजी यमुना तीर।</p>
+          <br />
+          <p>बढ़ती हुई घोर विभावरी में</p>
+          <p>सब एक ही संग से ढाई हो क्यों</p>
+          <p>वन में पशु जंतु घूमते हैं</p>
+          <p>ब्रज व्याधि से मार्ग बचाई हो क्यों</p>
+          <p>किसी राक्षस ने उत्पात किया</p>
+          <p>सुर वज्र निपाट बचाई हो क्यों</p>
+          <p>कहो शीघ्रता से कहो बात है क्या</p>
+          <p>इतनी यहां रात में आई हो क्यों?</p>
+          <br />
+          <p>तकते तकते बात युगन सों</p>
+          <p>आई स्वर्णिम बेला</p>
+          <p>चिर से बिछड़ी विरहणियों का</p>
+          <p>हुआ अनुपम मेला</p>
+          <p>भाग्य बड़े बलिहारी इनके</p>
+          <p>रसिया मिला नवेला</p>
+          <p>कोटिन नेह कुंज कलियंन में</p>
+          <p>मधुकर श्याम अकेला।</p>
+          <br />
+          <p>ऐसा रस बरसा मधुबन में</p>
+          <p>नाचत पीकूष कीर</p>
+          <p>मुरलिया बाजी रे! बाजी रे!</p>
+          <p>बाजी यमुना तीर।</p>
+          <br />
+          <p>देव किन्नर गंधर्व यक्ष गण</p>
+          <p>मधुरागी पछताए</p>
+          <p>शिव गए कैलाश छोड़कर</p>
+          <p>गोपी रूप धर आए</p>
+          <p>द्वै-द्वै गोपी बीच-बीच माधव</p>
+          <p>मंडल रास बनाए</p>
+          <p>आनंद घन घट गरज गरज कर</p>
+          <p>प्रेम बूंद बरसाए</p>
+          <p>भयी छमासी रैन चंद्र</p>
+          <p>नव मंडल हरसाए।</p>
+          <br />
+          <p>शरद पूनम की रात,</p>
+          <p>गगन पर चंदा मुस्काए</p>
+          <p>सजे अनुपम श्याम,</p>
+          <p>सांवरियां यमुना तट आए।</p>
+        </div>
+        <!-- Add more bhajans as needed -->
+
+        <div class="default-message" id="defaultMessage">
+          Select a Bhajan from the above select bar to display here.
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section contact-info">
+          <h2>Contact Us</h2>
+          <p>Email: info@krishnapadawali.com</p>
+          <p>Phone: +1 (123) 456-7890</p>
+        </div>
+
+        <div class="footer-section newsletter">
+          <h2>Newsletter</h2>
+          <p>Subscribe to receive divine updates and inspiration.</p>
+          <div class="subscribe-form">
+            <input
+              type="email"
+              class="subscribe-input"
+              placeholder="Enter your email"
+            />
+            <button class="subscribe-button">Subscribe</button>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h2>Connect with Us</h2>
+          <ul class="social-icons">
+            <li>
+              <a href="https://github.com/student-AmanKumar" target="_blank"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/ydvaman_______?igsh=MWs4MXF3cGx3amdmZg==" target="_blank"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/aman-kumar-462a21316/" target="_blank"
+                ><i class="fa-brands fa-linkedin"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="copyright">
+         जय श्री कृष्ण 🙏 | Designed by Aman
+      </p>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

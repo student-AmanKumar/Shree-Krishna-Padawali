@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>वृन्दावन हमारी ससुराल</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amita&family=Arya&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/d74f12bccc.js"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url("https://media.istockphoto.com/id/1346789574/vector/abstract-neutral-background-white-geometric-mosaic-smooth-triangular-wallpaper-minimal.jpg?s=612x612&w=0&k=20&c=kdgQJIUDRT9VzBbfrva_FoKd5XdGRds1_bYVznegQLI=");
+        color: #333;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+      h1::selection,
+      p::selection {
+        background-color: #fae2b5;
+      }
+      header {
+        background-color: #2c3e50;
+        color: #ecf0f1;
+        padding: 20px;
+        text-align: center;
+      }
+
+      #banshi_topnav_image {
+        margin: 0px;
+        margin-top: -30px;
+        width: 275px;
+        height: 150px;
+      }
+
+      #topnav_tag {
+        margin-left: 65px;
+        margin-top: -120px;
+        font-family: "Amita", cursive;
+        font-size: 24px;
+        color: #ffffff;
+      }
+      #topnav_moto {
+        position: relative;
+        top: 20px;
+        font-size: 14px;
+        font-style: italic;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        background-color: #34495e;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 500;
+      }
+      nav a {
+        color: #ecf0f1;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 0 10px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+      nav a:hover {
+        background-color: #2c3e50;
+      }
+      #active {
+        background-color: #2c3e50;
+      }
+
+      main {
+        padding: 30px 100px 50px;
+      }
+
+      h1 {
+        color: #e67e22;
+      }
+
+      .content {
+        text-align: center;
+      }
+      .content div {
+        margin-bottom: 50px;
+      }
+
+      .image-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .image-container img {
+        width: 500px;
+        height: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .paragrapsDiv {
+        width: 80%;
+        padding: 10px 40px;
+        margin: 0 auto;
+      }
+
+      .paragrapsDiv p {
+        line-height: 30px;
+        text-align: left;
+        letter-spacing: 0.5px;
+      }
+
+      .padDiv {
+        color: #0084ff;
+        margin: 40px 0px 0px;
+      }
+
+      .padDiv p {
+        font-size: 18px;
+        margin-bottom: -5px;
+        font-weight: 600;
+        font-style: italic;
+        line-height: 1.15;
+        text-align: center;
+      }
+
+      footer {
+        background-image: url("https://cdn.shopify.com/s/files/1/0565/7431/2643/files/background.jpg?v=1641291483");
+        color: #000;
+        padding: 20px 0;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .footer-section {
+        flex: 1;
+        margin: 20px;
+        margin-right: 30px;
+      }
+
+      h2 {
+        color: #3d9970;
+      }
+
+      .newsletter {
+        max-width: 300px;
+      }
+
+      .subscribe-form {
+        display: flex;
+        margin-top: 20px;
+      }
+
+      .subscribe-input {
+        flex: 1;
+        padding: 10px;
+        border: 0;
+        font-family: "Arial", sans-serif;
+      }
+      .subscribe-input:focus {
+        outline: 0;
+      }
+
+      .subscribe-button {
+        background-color: #3d9970;
+        color: white;
+        padding: 11px 20px;
+        border: none;
+        cursor: pointer;
+        font-family: "Arial", sans-serif;
+      }
+
+      .subscribe-button:hover {
+        background-color: #2ecc71;
+      }
+
+      .social-icons {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .social-icons li {
+        margin: 0 10px;
+      }
+
+      .social-icons a {
+        text-decoration: none;
+        color: #333;
+        font-size: 28px;
+        transition: color 0.3s ease-in-out;
+      }
+
+      .social-icons a:hover {
+        color: #e67e22;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding-right: 30px;
+        }
+        #banshi_topnav_image {
+          margin-top: -10px;
+          width: 200px;
+          height: 100px;
+        }
+
+        #topnav_tag {
+          margin-left: 50px;
+          margin-top: -85px;
+          font-size: 18px;
+        }
+        #topnav_moto {
+          left: 10px;
+          font-size: 10px;
+        }
+        nav {
+          flex-direction: column;
+          align-items: center;
+          position: unset;
+        }
+        h1 {
+          font-size: 18px;
+        }
+
+        nav a {
+          margin: 2px 0;
+        }
+
+        main {
+          padding: 20px 20px 50px;
+        }
+
+        .content div {
+          margin-bottom: 30px;
+        }
+
+        .image-container img {
+          width: 280px;
+          height: 190px;
+        }
+
+        .paragrapsDiv {
+          width: 97%;
+          padding: 10px 0px;
+        }
+
+        .paragrapsDiv p {
+          line-height: 23px;
+          font-size: 14px;
+        }
+
+        .padDiv {
+          margin: 25px 0px 0px;
+        }
+
+        .padDiv p {
+          font-size: 16px;
+          margin-bottom: -8px;
+        }
+
+        footer {
+          padding: 10px 0;
+        }
+
+        .footer-section {
+          margin-bottom: 0;
+          flex: 1;
+        }
+        .footer-section p {
+          font-size: 14px;
+        }
+
+        .footer-section h2 {
+          font-size: 18px;
+        }
+
+        .newsletter {
+          max-width: 280px;
+          margin-left: 25px;
+        }
+
+        .subscribe-input {
+          width: 90px;
+          padding: 8px;
+        }
+
+        .subscribe-button {
+          font-size: 14px;
+          padding: 8px 12px;
+        }
+
+        .social-icons {
+          margin-top: 5px;
+        }
+
+        .social-icons a {
+          font-size: 22px;
+        }
+
+        .copyright {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img
+        src="../images/banshi-header-removebg-preview.png"
+        id="banshi_topnav_image"
+      />
+      <p id="topnav_tag">श्री कृष्ण पदावली</p>
+      <p id="topnav_moto">राधे राधे</p>
+    </header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../bhakti-pad.html">Bhakti Pad</a>
+      <a href="../bhajan-sangrah.html">Bhajan Sangrah</a>
+      <a href="../prem-sarita.html" id="active">Prem Sarita</a>
+      <a href="../daily-activities.html">Daily Activities</a>
+    </nav>
+
+    <main>
+      <div class="content">
+        <div>
+          <h1>वृन्दावन हमारी ससुराल</h1>
+        </div>
+        <div class="image-container">
+          <img src="../images/krishna6.jpeg" alt="Lord Krishna" />
+        </div>
+        <div class="paragrapsDiv">
+          <p>
+            आप जिस भाव से भी स्मरण करते हों गोविन्द का, उसी भाव के अनुरूप आप
+            उन्हें पाऐंगे। आप जिस किसी भी बन्धन में बाँधना चाहेंगे उस बन्धन में
+            वह बंधने को सज्य हैं। माता, पिता, भाई, बहन, पति, सखा या अन्य किसी
+            भाव से ही आप क्यूँ न भजते हो, यदि भाव सत्य है, भाव में निष्ठा एवं
+            विश्वास है तो वह सब प्रकार से आपका साथ देने, आपका सहारा बनने हेतु
+            सज्य है। बस आवश्यकता है तो एक सुमधुर भाव की। भाव से निहारिए अपने
+            प्रभु को भाव से ही चिंतन कीजिए प्रभु का। जैसे एक नवविवाहित वधू अपने
+            पति के चले जाने पर प्रतीक्षा करती है उसके पुन: लौट आने का, वैसी
+            प्रतीक्षा हमारी भी होनी चाहिए अपने प्रियतम के लिए।
+          </p>
+          <p>
+            अपने अभावों के बारे में आपको ज्ञात होना चाहिए। जब तक आप अपने अभावों
+            को नहीं जान लेते तब तक आपको आवश्यकता ही नहीं पड़ेगी प्रभु की। इसलिए
+            उन अभावों का चिंतन कीजिए जो केवल अब प्रभु ही दूर कर सकते हैं, कोई
+            अन्य नहीं।
+          </p>
+          <p>
+            समय यूँ ही निकलता जा रहा है अब तो भय लगता है कि कहीं यह सम्पूर्ण
+            जीवन उनकी प्रतीक्षा करते-करते ही न बीत जाए। और प्रतीक्षा के अतिरिक्त
+            कोई अन्य मार्ग भी तो दिखायी नहीं पड़ता है जिससे हमारा उनसे मिलन हो
+            जाए। उन बिन तो अब यह सांसे भी शत्रु सी प्रतीत होने लगी हैं। क्या
+            अस्तित्व रह गया है इन श्वासों का जो अपने पिया बिना व्यर्थ में ही चली
+            जा रही है। एक क्षण का भी विरह अब सीने पर पड़े मेरू जैसा प्रतीत होता
+            है।
+          </p>
+          <p>
+            जिस प्रकार कड़ी धूप में तपी हुई भूमि पर चलने वाले व्यक्ति को बस एक
+            ही चाह रहती है कि कहीं वृक्ष की शीतल छांव प्राप्त हो जाए, उसी प्रकार
+            हमारे जीवन की भी एकमात्र चाह बस अपने प्रियतम श्री कृष्ण के प्रेम
+            पाने की है। हम जानते है कि उनका प्रेम तो केवल उनकी कृपा से ही
+            प्राप्त होगा, अन्य किसी साधन से नहीं। परन्तु फिर भी मन उन्हें ढूढ़ना
+            चाहता है, उन्हें पाना चाहता है। अब मन को कौन बोध कराए कि उन्हें
+            ढूढ़ने के लिए यह सक्षम नहीं है। हम यह भी जानते है कि हजारों लाखों
+            जनम लेने के पश्चात् भी उन्हें अपनी इच्छानुसार प्राप्त नहीं किया जा
+            सकता। मन चाहें कितना भी उन्हें ढूढने का प्रयास कर ले किन्तु अन्त में
+            ढूढ़ते-ढूढ़ते थक हार कर इसे निराश ही होना पड़ेगा।
+          </p>
+          <div class="padDiv">
+            <p>पिया सब जग ढूंढ लियौ, कहाँ गए मोरे श्याम</p>
+            <p>निरत बढ़त दुविधा तन की, हिय न पड़त आराम।</p>
+          </div>
+          <p>
+            अब तो मन एकांत में बैठे बस यही विचार करता है कि कैसे दिखते होंगे वो
+            ? कैसा होगा उनका रूप जो सम्पूर्ण जगत को मोहित किए हुए है? कैसे होंगे
+            उनके वो नेत्र जिन्हें नजर भर देख लेने के बाद कुछ और नजर नहीं आता है?
+            कैसे होंगे उनके वो कोमल-कोमल हस्त जिनसे उन्होंने गिरिराज पर्वत को
+            उठा लिया था? कैसे होंगे उनके कॅंवल चरण जिन्हें स्पर्श करने मात्र से
+            देह की सब अशुद्धियाँ, भ्रान्तियाँ मिट जाया करती हैं? कैसा होगा उनका
+            चन्दा सा मुख जिसे देख लेने के पश्चात् फिर किसी भौतिक सुख की अभिलाषा
+            शेष नहीं रह जाती है? कहाँ है उनकी ठौर?
+          </p>
+          <p>
+            हम अधिक तो नहीं जानते परन्तु इतना अवश्य सुना है कि हमारे पिया का घर
+            वृन्दावन है। तो निश्चय ही वृन्दावन हमारी ससुराल है क्योंकि हमारे
+            पिया वहीं निवास करते हैं। जहाँ प्रत्येक मनुष्य हमारे पिया से मिलने
+            की आस रखता है, उनसे प्रेम करता है। प्रियतम की वह पावन नगरी हमारी
+            ससुराल बनें इससे बड़ा कोई और सुख भला क्या प्राप्त होगा हमें।
+          </p>
+          <div class="padDiv">
+            <p>जहाँ बहती हो धारा कृष्ण नाम की</p>
+            <p>जहाँ होती बर्षा वंशी के तान की</p>
+            <p>जहाँ भोर भये तो कृष्ण मुरारी</p>
+            <p>साँझ भये तो भी दिखे वनवारी</p>
+            <p>जहाँ जपती हो कृष्ण कृष्ण साधु की माल</p>
+            <p>ऐसा वृन्दावन हमारी ससुराल</p>
+            <br />
+            <p>जहाँ प्रियतम के प्रेमी सब ब्रज के बासी</p>
+            <p>ऐसे ससुराली जन की हम तो हैं दासी</p>
+            <p>जहाँ मेघ, धरती, वायु भी उनके गुण गातीं</p>
+            <p>जहाँ मुनियों की साँसे निरंतर ध्यान लगातीं</p>
+            <p>जहाँ कलियाँ, गलियाँ ब्रज की सुमिरे गोपाल</p>
+            <p>ऐसा वृन्दावन हमारी ससुराल</p>
+          </div>
+          <p>
+            बहुत से लोग वृन्दावन आते हैं, तो मात्र घूमने का स्थान समझकर आते हैं।
+            अरे! घूमने जाना है तो कहीं और जाइए, बहुत से स्थान हैं विश्व में
+            घूमने के लिए। वृन्दावन कोई भ्रमण करने का नहीं अपितु मन के रमण करने
+            का पवित्र स्थान है। और कुछ पाने की इच्छा लेकर तो यहाँ आइएगा ही मत,
+            क्या पता जो पहले से आपके पास है कहीं वो भी न गंवा दें आप। इसलिए यहाँ
+            कुछ पाने की आशा लेकर आना भी निरर्थक है क्योंकि यहाँ कुछ पाने नहीं,
+            सब कुछ लुटाने आया जाता है। इसलिए तो अन्य सभी स्थानों से निराला है
+            हमारा कृन्दावन । ऐसे अद्‌भुत सौन्दर्य से परिपूर्ण वृन्दावन में अपने
+            प्रियतम के साथ निवास करके हमारा जीवन धन्य-धन्य हो जाए, यही हमारी
+            मनोकामना है। जिसकी महिमा का वर्णन तो अनेक कवियों, अनेक भक्तों ने
+            किया है। रसखान जी कहते हैं:-
+          </p>
+          <div class="padDiv">
+            <p>मानुष हौं तो वही रसखान</p>
+            <p>बसौ मिली गोकुल गाँव के ग्वारन</p>
+            <p>जो पसु हौं तो कहा बस मेरो</p>
+            <p>चरौ नित नंद की धेनु मँझारन</p>
+            <p>पाहन हौं तो वहीं गिरि को</p>
+            <p>जो धर्यो कर छत्र पुरंदर धारन</p>
+            <p>जो खग हो तो बसेरो करौ</p>
+            <p>मिली कालिंदीफूल कदम्ब की डारन ।</p>
+          </div>
+          <p>
+            रसखान जी तो ऐसी इच्छा प्रकट करते हैं कि जब भी मुझे अगला जनम प्राप्त
+            हो चाहे मनुष्य का, पक्षी का, पत्थर का या पशु का मुझे सदैव इसी ब्रज
+            भूमि पर निवास करने को मिले। यदि मुझे मनुष्य का जनम मिलता है, तो मैं
+            गोकुल में ग्वालों की भाँति निवास करूँगा। यदि पशु रूप में मेरा जनम हो
+            तो मैं नंद जी की गाय बनना चाहता हूँ। यदि मुझे अगले जनम में पत्थर
+            बनना पड़े तो मैं उसी पर्वत का पत्थर बनूं जो कभी श्री कृष्ण ने गाँव
+            वालो की रक्षा हेतु अपनी उंगली पर उठाया था। और यदि पक्षी का जनम मुझे
+            मिलता है तो मैं कदम्ब की डालियों पर ही वास करूँ।
+          </p>
+          <p>
+            भला ऐसे स्थान पर वास करने के लिए कोई इच्छा भी क्यूँ न करे, जहाँ वास
+            करने के लिए बड़े-बड़े देवता भी अपना देवत्व, अपना मान त्याग कर ब्रज
+            का एक सूक्ष्म कण मात्र बनने हेतु सज्य हो जाते हैं। भला ऐसे स्थान पर
+            कोई जाना भी क्यों न चाहेगा, जो स्वर्ग से भी सुन्दर प्रकृति वाला है,
+            जिसके चिंतन मात्र से हृदय हर्षोल्लास से भर जाता है। स्वामी
+            परमानंददास जी तो यहाँ तक कह देते हैं:-
+          </p>
+          <div class="padDiv">
+            <p>कहा करौ बैकुंठहि जाय</p>
+            <p>जहाँ नहि नन्द जसोदा गोपी, जहाँ नहीं ग्वाल-बाल और गाय</p>
+            <p>जहाँ न जल जमुना कौ निर्मल, और नहीं कदमनि की हाय</p>
+            <p>'परमानन्द' प्रभुचतुर ग्वालिनी, बज-रज तजि मेरी जाइ बलाय ।</p>
+          </div>
+          <p>
+            इस वृन्दावन के सम्मुख बैकुंठ की भी सुंदरता उन्हें नीरस दिखायी पड़ती
+            है। प्रभु श्री कृष्ण की दयालुता से भरा हुआ है यह ओजस्वी, तेजस्वी
+            वृन्दावन जहाँ आकर जनमों जनम के भटके हुए मेरे और आप जैसे प्राणी अपनी
+            काम-वासनाओं से मुक्ति पाकर सदा-सदा के लिए परितुष्ट हो जाते हैं।
+          </p>
+          <p>
+            वृन्दावन यथार्थ रूप में कैसा है, इसका वर्णन कर पाना इतना संभव नहीं
+            है परन्तु अपनी अपनी मति के अनुसार इसके सौन्दर्य की परिकल्पना की जा
+            सकती है।
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section contact-info">
+          <h2>Contact Us</h2>
+          <p>Email: info@krishnapadawali.com</p>
+          <p>Phone: +1 (123) 456-7890</p>
+        </div>
+
+        <div class="footer-section newsletter">
+          <h2>Newsletter</h2>
+          <p>Subscribe to receive divine updates and inspiration.</p>
+          <div class="subscribe-form">
+            <input
+              type="email"
+              class="subscribe-input"
+              placeholder="Enter your email"
+            />
+            <button class="subscribe-button">Subscribe</button>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h2>Connect with Us</h2>
+          <ul class="social-icons">
+            <li>
+              <a href="https://github.com/student-AmanKumar" target="_blank"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/ydvaman_______?igsh=MWs4MXF3cGx3amdmZg==" target="_blank"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/aman-kumar-462a21316/" target="_blank"
+                ><i class="fa-brands fa-linkedin"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="copyright">
+         जय श्री कृष्ण 🙏 | Designed by Aman
+      </p>
+    </footer>
+  </body>
+</html>
